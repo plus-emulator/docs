@@ -29,6 +29,14 @@ export default defineConfig({
         { label: 'Get started', items: [{ autogenerate: { directory: 'getting-started' } }] },
         { label: 'Administration', items: [{ autogenerate: { directory: 'administration' } }] },
         { label: 'Features', items: [{ autogenerate: { directory: 'features' } }] },
+        {
+          label: 'Plugins and themes',
+          collapsed: true,
+          items: [
+            { label: 'Server plugins', items: [{ autogenerate: { directory: 'plugins/server' } }] },
+            { label: 'Volt plugins and themes', items: [{ autogenerate: { directory: 'plugins/client' } }] },
+          ],
+        },
         { label: 'Changelog', collapsed: true, items: [{ autogenerate: { directory: 'changelog' } }] },
         { label: 'Use with AI', slug: 'using-these-docs' },
       ],
