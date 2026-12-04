@@ -18,10 +18,10 @@ The newest changes come first. Each page covers a few days and names the version
 
 ## Latest versions
 
-- [PlusEMU 1.0.48](https://github.com/plus-emulator/PlusEMU/releases/tag/v1.0.48)
-- [Volt 1.1.16](https://github.com/plus-emulator/Volt/releases/tag/v1.1.16)
-- [Volt Renderer 1.0.16](https://github.com/plus-emulator/Volt-Renderer/releases/tag/v1.0.16)
-- [Installer 2.5.1](https://github.com/plus-emulator/plusemu-installer/releases/tag/v2.5.1)
+- [PlusEMU 1.1.0](https://github.com/plus-emulator/PlusEMU/releases/tag/v1.1.0)
+- [Volt 1.2.0](https://github.com/plus-emulator/Volt/releases/tag/v1.2.0)
+- [Volt Renderer 1.1.0](https://github.com/plus-emulator/Volt-Renderer/releases/tag/v1.1.0)
+- [Installer 2.7.0](https://github.com/plus-emulator/plusemu-installer/releases/tag/v2.7.0)
 - [Atom CMS 1.9.0](https://github.com/atom-projects/atom-cms/releases/tag/v1.9.0)
 - [Atom Nuxt 1.2.0](https://github.com/atom-projects/atom-nuxt/releases/tag/v1.2.0)
 
@@ -29,6 +29,7 @@ To update a hotel, see [Update PlusEMU](/getting-started/updates/).
 
 ## All changes
 
+- [4 December 2026](/changelog/2026-12-04/): plugins and themes in PlusEMU 1.1.0, Volt 1.2.0, Volt Renderer 1.1.0 and installer 2.7.0.
 - [30 November - 1 December 2026](/changelog/2026-12-01/): Volt 1.1.15 and 1.1.16, Volt Renderer 1.0.15 and 1.0.16.
 - [27-30 November 2026](/changelog/2026-11-27/): PlusEMU 1.0.43 to 1.0.48, Volt 1.1.1 to 1.1.14, Volt Renderer 1.0.11 to 1.0.14, installer 2.5.1, Atom CMS 1.7.0 to 1.9.0, Atom Nuxt 1.0.1 to 1.2.0.
 - [26 November 2026](/changelog/2026-11-26/) covers the mobile hotel, avatar dance and posture fixes, catalog icons, installer changes and Atom CMS updates.
