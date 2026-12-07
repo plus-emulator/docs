@@ -7,7 +7,7 @@ sidebar:
 
 Players fish in deep water in a room. They cast, wait for a bite, strike in time, and then fight the fish with the mouse, right above their avatar. Each landed fish goes into their fish bucket, where they see what they caught and sell it.
 
-![The fight above the avatar, the landed fish and the fish bucket in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.0/fishing/screenshots/standard.png)
+![The fight above the avatar, the landed fish and the fish bucket in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.1/fishing/screenshots/standard.png)
 
 ## What players do
 
@@ -25,7 +25,7 @@ The fish bucket opens from the menu of your own avatar in the toolbar. It shows 
 
 - PlusEMU v1.6.0 or later.
 - Volt v1.5.0 or later.
-- Server part 1.0.0 and client part 1.0.0. See [Install a plugin](/plugins/official/#install-a-plugin).
+- Server part 1.0.0 and client part 1.0.1. See [Install a plugin](/plugins/official/#install-a-plugin).
 - Deep water in a room: the furni "Deep Water Patch" (`bw_water_2`). The setting `water_furni` names other water furni.
 
 ## Your own fish
@@ -65,7 +65,7 @@ The settings are in the table `server_settings` with the key `plugin.fishing.<na
 
 The plugin brings its own avatar effect: a rod with a reel, a line and a float, in the hand of the avatar. It is optional.
 
-![The fishing rod effect in all 8 directions](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.0/fishing/screenshots/rod-effect.png)
+![The fishing rod effect in all 8 directions](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.1/fishing/screenshots/rod-effect.png)
 
 An effect is a file of the hotel, so you add it once:
 
