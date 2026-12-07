@@ -33,6 +33,7 @@ export default defineConfig({
           label: 'Plugins and themes',
           collapsed: true,
           items: [
+            { label: 'Official plugins', items: [{ autogenerate: { directory: 'plugins/official' } }] },
             { label: 'Server plugins', items: [{ autogenerate: { directory: 'plugins/server' } }] },
             { label: 'Volt plugins and themes', items: [{ autogenerate: { directory: 'plugins/client' } }] },
           ],
