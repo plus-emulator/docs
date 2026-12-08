@@ -7,7 +7,7 @@ sidebar:
 
 The command list shows the chat commands above the chat bar while a player types one. A player who types `:ha` sees `:ha` and `:hal`, each with the words it takes and what it does.
 
-![The command list above the chat bar in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.2.0/commandlist/screenshots/standard.png)
+![The command list above the chat bar in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/main/commandlist/screenshots/standard.png)
 
 ## What players do
 
