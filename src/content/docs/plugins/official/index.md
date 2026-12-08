@@ -37,7 +37,7 @@ All plugins are in one release. Download the zip files from the [latest release]
 | Battle pass | `battlepass-server-2.2.0.zip` | `battlepass-client-2.0.0.zip` |
 | Build tool | `buildtool-server-1.1.0.zip` | `buildtool-client-1.1.0.zip` |
 | Command list | `commandlist-server-1.0.0.zip` | `commandlist-client-1.0.0.zip` |
-| Fishing | `fishing-server-1.0.0.zip` | `fishing-client-1.0.1.zip` |
+| Fishing | `fishing-server-1.1.0.zip` | `fishing-client-1.1.0.zip` |
 
 `fishing-hotel-files-1.0.0.zip` holds the fishing rod avatar effect. It is optional.
 
@@ -53,16 +53,16 @@ Type these commands in a terminal on the server.
 
    ```bash
    cd /tmp
-   curl -fLO https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-server-1.0.0.zip
-   unzip -o fishing-server-1.0.0.zip
+   curl -fLO https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-server-1.1.0.zip
+   unzip -o fishing-server-1.1.0.zip
    sudo cp fishing.dll /var/www/hotel/emulator/plugins/
    ```
 
 2. Download the client part and unpack it into the `plugins` folder of the client:
 
    ```bash
-   curl -fLO https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-client-1.0.1.zip
-   sudo unzip -o fishing-client-1.0.1.zip -d /var/www/hotel/client/plugins/
+   curl -fLO https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-client-1.1.0.zip
+   sudo unzip -o fishing-client-1.1.0.zip -d /var/www/hotel/client/plugins/
    ```
 
 3. [Turn the plugin on](#turn-the-plugin-on) in the client.
@@ -81,7 +81,7 @@ Type these commands in PowerShell as Administrator on the server.
 
    ```powershell
    cd $env:TEMP
-   Invoke-WebRequest https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-server-1.0.0.zip -OutFile fishing-server.zip
+   Invoke-WebRequest https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-server-1.1.0.zip -OutFile fishing-server.zip
    Expand-Archive fishing-server.zip -DestinationPath fishing-server -Force
    Copy-Item fishing-server\fishing.dll C:\Hotel\emulator\plugins\
    ```
@@ -89,7 +89,7 @@ Type these commands in PowerShell as Administrator on the server.
 2. Download the client part and unpack it into the `plugins` folder of the client:
 
    ```powershell
-   Invoke-WebRequest https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-client-1.0.1.zip -OutFile fishing-client.zip
+   Invoke-WebRequest https://github.com/plus-emulator/official-plugins/releases/latest/download/fishing-client-1.1.0.zip -OutFile fishing-client.zip
    Expand-Archive fishing-client.zip -DestinationPath C:\Hotel\client\plugins -Force
    ```
 

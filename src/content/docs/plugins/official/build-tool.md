@@ -7,7 +7,7 @@ sidebar:
 
 The build tool lets a builder change many furni in a room at once. Each furni keeps its exact height, so a stacked build stays whole.
 
-![The build tool with six selected furni in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.1/buildtool/screenshots/standard.png)
+![The build tool with six selected furni in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.2.0/buildtool/screenshots/standard.png)
 
 ## What builders do
 
