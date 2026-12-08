@@ -10,7 +10,7 @@ The battle pass gives your hotel seasons. A season has a line of tiers and two r
 - **Free track:** every player gets these rewards.
 - **Gold track:** only players with the gold pass of the season get these rewards.
 
-![The battle pass window in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.1.1/battlepass/screenshots/standard.png)
+![The battle pass window in the standard look of Volt](https://raw.githubusercontent.com/plus-emulator/official-plugins/v1.2.0/battlepass/screenshots/standard.png)
 
 ## What players do
 
