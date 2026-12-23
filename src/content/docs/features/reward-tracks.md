@@ -11,12 +11,20 @@ A reward track is a season of tasks. Players do tasks, collect points, and claim
 
 | Table | What it holds |
 | --- | --- |
-| `reward_tracks` | One row per track: `id`, `theme`, `sort_order`, `starts_at`, `ends_at`, the premium settings and `enabled`. |
+| `reward_tracks` | One row per track: `id`, `campaign_id`, `theme`, `sort_order` and the premium settings. |
 | `reward_track_tasks` | The tasks of each track: `action_type`, `parameter` and `premium`. |
 | `reward_track_task_levels` | The levels of each task: `required_count` and `points_reward`. |
 | `reward_track_prizes` | The prizes: `required_points`, `product_item_type_id`, `reward_type`, `extra_params`, `reward_amount` and `premium`. |
 
-Only tracks with `enabled = 1` load. Leave `starts_at` and `ends_at` empty (`NULL`) for a track without a start or end date.
+Each track belongs to a [campaign](/features/campaigns/), which holds its dates and its on/off switch. Players see the track while its campaign is live. Create the campaign first, then the track:
+
+```sql
+INSERT INTO campaigns (code, name, enabled, starts_at, ends_at)
+VALUES ('mytrack', 'My track', 1, NULL, NULL);
+
+INSERT INTO reward_tracks (id, campaign_id, theme, sort_order)
+SELECT 'mytrack', id, 'blue', 1 FROM campaigns WHERE code = 'mytrack';
+```
 
 ### Premium settings
 
@@ -46,7 +54,7 @@ Each task in `reward_track_tasks` has a `track_id`, an `id`, an `action_type`, a
 
 The link event `reward_track/open` opens the reward track window in Volt. `reward_track/toggle` and `reward_track/hide` also work.
 
-PlusEMU loads the tracks when it starts. Restart the emulator after you change these tables.
+PlusEMU loads the tracks when it starts. After you change these tables, load them again with `:update campaigns`. The command needs `command.update` and `command.update_campaigns`.
 
 ## Prize format
 
@@ -83,8 +91,10 @@ Migration 144 adds Habbo's Habboween 2026 track with the ID `habboween2026`. It 
 Letters are activity point type `104`. Players spend them on the catalogue page with the link `hween26sc`. Turn the track off with:
 
 ```sql
-UPDATE reward_tracks SET enabled = 0 WHERE id = 'habboween2026';
+UPDATE campaigns SET enabled = 0 WHERE code = 'habboween2026';
 ```
+
+Then load the change with `:update campaigns`.
 
 ### Show Letters in the purse
 

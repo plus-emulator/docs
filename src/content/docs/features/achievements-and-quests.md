@@ -83,7 +83,16 @@ PlusEMU loads the talent tables when it starts. Restart the emulator after a cha
 
 ## Quests
 
-Quests are in the `quests` table. Each row has a `type` (the quest group), `level_num`, `goal_type`, `goal_data`, `pixel_reward` (Duckets, default 10) and the optional dates `timestamp_unlock` and `timestamp_lock`. Fresh databases have about 57 quests.
+Quests are in the `quests` table. Each row has a `type` (the quest group), `level_num`, `goal_type`, `goal_data`, `pixel_reward` (the reward, default 10) and an optional `campaign_id`. Fresh databases have about 57 quests.
+
+A quest without a `campaign_id` is always open. A quest with one is open while its [campaign](/features/campaigns/) is live. Two more columns can open a quest later or close it earlier inside the campaign:
+
+| Column | What it does |
+| --- | --- |
+| `opens_after_seconds` | Opens the quest this many seconds after the campaign starts. `NULL` opens it with the campaign. |
+| `closes_after_seconds` | Closes the quest this many seconds after the campaign starts. `NULL` closes it with the campaign. |
+
+These two columns need a campaign with a start date. One day is 86400 seconds. When a quest closes, players keep their saved progress but cannot earn more.
 
 Reload quests after a change:
 
@@ -107,6 +116,7 @@ The link events `quests/toggle` and `questengine/quests` open the quests window.
 | --- | --- | --- |
 | `:update achievements` | Achievements | `command.update_achievements` |
 | `:update badge_definitions` | Badge definitions | `command.update_badge_definitions` |
-| `:update quests` | Quests | `command.update_quests` |
+| `:update quests` | Campaigns, reward tracks and quests | `command.update_quests` |
+| `:update campaigns` | Campaigns, reward tracks and quests | `command.update_campaigns` |
 
-Daily tasks, reward tracks, crafting and talents have no reload command. Crafting needs none. The others need a restart.
+Daily tasks, crafting and talents have no reload command. Crafting needs none. The others need a restart.
