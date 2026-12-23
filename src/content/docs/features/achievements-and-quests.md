@@ -116,7 +116,7 @@ The link events `quests/toggle` and `questengine/quests` open the quests window.
 | --- | --- | --- |
 | `:update achievements` | Achievements | `command.update_achievements` |
 | `:update badge_definitions` | Badge definitions | `command.update_badge_definitions` |
-| `:update quests` | Quests | `command.update_quests` |
+| `:update quests` | Campaigns, reward tracks and quests | `command.update_quests` |
 | `:update campaigns` | Campaigns, reward tracks and quests | `command.update_campaigns` |
 
 Daily tasks, crafting and talents have no reload command. Crafting needs none. The others need a restart.
