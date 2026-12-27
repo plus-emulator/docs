@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-The `volt` object that `activate` gets is the stable API, version 1.3. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.10. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -145,6 +145,9 @@ Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisibl
 | `friend` | a right click on a friend in the friend list, or a long press on a phone | `FriendTarget` |
 | `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
 | `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
+| `wired-variable` | buttons for the picked variable in the Variables tab of the Wired tools, next to the Web API explorer button, since API 1.9. Volt shows them only for a custom variable, which a variable furni defines. Keep the label short: on a computer the button is 62 pixels wide. | `WiredVariableTarget` |
+
+`InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8. They are the ids at the moment of the click. `volt.state.inventory` has the ids that are in the inventory now.
 
 The menu `furni` is the old name of `furni-infostand`. Volt still takes it, with a warning.
 
@@ -191,6 +194,32 @@ An entry in the room tools panel, after the tools of Volt.
 volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: 'tour.tool', onClick: () => volt.windows.open('tour.main') });
 ```
 
+Since API 1.4, `volt.roomTools.highlightFurni(ids)` gives floor furni in the room the glow of a Wired selection, for example the furni that a tool works on. A new call replaces the furni of the last call, and `highlightFurni([])` removes the glow. The glow also goes away when the plugin stops. A furni that comes into the room after the call gets no glow, so call it again when the list changes.
+
+Since API 1.4, `volt.roomTools.onAreaSelect(handler)` lets the player hold Shift and drag over the room floor to mark an area of tiles, as with the area of a Wired box. Furni are see-through while Shift is down. The handler gets `{ x, y, width, length }` when the mouse button goes up. Remove the handle when the tool closes.
+
+Since API 1.5, `volt.roomTools.onTileSelect(handler)` gives the handler the tile `{ x, y }` of each click on the room floor while the handle lives. The own avatar does not walk there. A click on a furni or an avatar works as usual. When two handles wait for a tile, only the newest gets it. The handler gets no tile while the player moves furni, watches a room as a spectator or plays in a game room. A click on a furni that the player can walk on, such as a rug, still makes the avatar walk. Remove the handle when the tool closes, so the player can walk again. This room tool turns the pick on and off:
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#room-tools-tile -->
+```tsx
+let tilePick: PluginHandle | null = null;
+
+volt.roomTools.add({
+    id: 'tour.measure',
+    icon: volt.asset('img/icon.png'),
+    label: 'tour.measure',
+    onClick: () => {
+        if (tilePick) {
+            tilePick.remove();
+            tilePick = null;
+            return;
+        }
+
+        tilePick = volt.roomTools.onTileSelect(({ x, y }) => volt.notifications.bubble({ message: `Tile ${x}, ${y}` }));
+    }
+});
+```
+
 ## Chat commands: `volt.chat`
 
 A command is `:`, the plugin id, a hyphen and a word, such as `:tour-roll`. Commands of Volt and of the emulator have no hyphen, so a plugin never takes one over. The text does not go to the room. The handler gets `args`, the words after the command, and `text`, the whole line with the command, such as `:tour-roll 20`.
@@ -201,6 +230,37 @@ volt.chat.registerCommand(':tour-roll', (args) => {
     const sides = Number(args[0]) || 6;
 
     volt.notifications.bubble({ message: `You rolled ${1 + Math.floor(Math.random() * sides)}.` });
+});
+```
+
+## The chat field: `volt.chat.field`
+
+Since API 1.6. A plugin can read and set the chat field of the room, and take keys in it, for example to show a list of suggestions above the field.
+
+- `use()` is a React hook that gives the text of the field and whether the field has the focus. The text is empty when there is no chat field, for example on the hotel view or while the flood block runs.
+- `setText(text)` puts the text in the field with the caret at the end, as if the player typed it.
+- `onKey(handler)` runs before Volt uses ArrowUp, ArrowDown, Tab, Enter or Escape in the field. Return `true` when the plugin used the key. Then Volt and the browser do nothing with it. Enter sends nothing, and Tab does not move the focus. A key with Ctrl, Alt or Meta, or a key while an input method composes, never reaches a plugin. Take a key only while your list is open, so the chat works as before.
+- `setPopup({ listId, activeId })` gives the field the WAI-ARIA combobox state of your list: `aria-expanded`, `aria-controls` and `aria-activedescendant`. `setPopup(null)` marks the list as closed. While a plugin has a key handler or a popup, the field has `role="combobox"`.
+
+Draw the list in the screen place `chat-field`. Everything goes away when the plugin stops.
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#chat-field -->
+```tsx
+volt.chat.field.onKey((key) => {
+    if (key.key !== 'Tab' || !key.text.startsWith(':tour-r') || key.text.includes(' ')) return false;
+
+    volt.chat.field.setText(':tour-roll ');
+    return true;
+});
+
+volt.screen.add({
+    id: 'tour.hint',
+    place: 'chat-field',
+    component: () => {
+        const { text, focused } = volt.chat.field.use();
+
+        return focused && text.startsWith(':tour') ? <Text small>{volt.text('tour.hint')}</Text> : null;
+    }
 });
 ```
 
@@ -223,7 +283,11 @@ volt.settings.addTab({
 
 ## Screen parts: `volt.screen`
 
-Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), and at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
+Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), above the chat field of the room (`chat-field`, since API 1.6), above the message field of the messenger (`messenger`, since API 1.7), at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`), and above each avatar in the room (`avatar`, since API 1.5). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
+
+The place `chat-field` is a box above the chat field. It is as wide as the field, and its bottom edge is on the top edge of the field. It moves with the field in the touch layout and in every theme. The box itself takes no clicks, only its parts do. See [The chat field](#the-chat-field-voltchatfield) for a sample.
+
+The place `messenger` is a box above the message field of the messenger window. It is as wide as the field, and its bottom edge is on the top edge of the field. Volt draws it only while the open chat is with a friend, not with a group. A part gets `friendId`, the friend of the open chat, and `text`, what the player typed in the field and has not sent yet. The part draws again when the player types. The box itself takes no clicks, only its parts do.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#screen -->
 ```tsx
@@ -246,6 +310,17 @@ volt.screen.add({
     id: 'tour.level',
     place: 'user-infostand',
     component: ({ target }) => <div className="tour-level">{volt.text('tour.level', { name: target.name })}</div>
+});
+```
+
+A part in the place `avatar` is drawn once above each player, pet and bot in the room, and follows its avatar when it walks, sits or the camera moves. It gets `target`, the avatar: `kind`, `id`, `name`, `roomIndex` and `isOwn`. Return `null` for an avatar that needs no part. The parts of all plugins stand in a column above the head, a lower `order` higher up. The place takes no clicks, so a click on the avatar still opens its menu. Do not set `pointer-events` on the part, or it can block that click. Keep it small: a room can have many avatars. An error while the part draws for one avatar removes the part for all avatars and counts once. A theme that replaces `core.room` has no avatar parts. A name tag for each player:
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#screen-avatar -->
+```tsx
+volt.screen.add({
+    id: 'tour.tag',
+    place: 'avatar',
+    component: ({ target }) => (target.kind === 'user' ? <div className="tour-tag">{target.isOwn ? 'You' : target.name}</div> : null)
 });
 ```
 
@@ -302,7 +377,7 @@ const badgeName = volt.gameData.badge('ADM').name;
 
 ## Events: `volt.events`
 
-After something happened: `room.entered`, `room.left`, `avatar.clicked`, `furni.clicked`, `chat.received` and `purse.changed`.
+After something happened: `room.entered`, `room.left`, `avatar.clicked`, `furni.clicked`, `chat.received` and `purse.changed`. Since API 1.5 also `avatar.joined`, `avatar.left`, `furni.placed` and `furni.removed`.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#events -->
 ```tsx
@@ -310,6 +385,16 @@ volt.events.on('room.entered', ({ roomId }) => console.info(`[tour] room ${roomI
 volt.events.on('chat.received', (chat) => {
     if (chat.text.includes('tour')) volt.notifications.bubble({ message: `${chat.name} talks about the tour.` });
 });
+```
+
+The room events give the same avatar as `avatar.clicked`, and the same furni as `furni.clicked`. When the player enters a room, `avatar.joined` comes for each avatar there and `furni.placed` for each furni there. When the player leaves a room, `avatar.left` and `furni.removed` do not come: `room.left` comes. A plugin that starts while the player is in a room gets no events for what was there before it listened.
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#events-room -->
+```tsx
+volt.events.on('avatar.joined', (avatar) => console.info(`[tour] ${avatar.name} came in`));
+volt.events.on('avatar.left', (avatar) => console.info(`[tour] ${avatar.name} went out`));
+volt.events.on('furni.placed', (furni) => console.info(`[tour] ${furni.name} was placed`));
+volt.events.on('furni.removed', (furni) => console.info(`[tour] ${furni.name} was removed`));
 ```
 
 ## Hooks: `volt.hooks`

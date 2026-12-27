@@ -29,6 +29,29 @@ Variables store values that room logic can read and change. PlusEMU includes var
 
 Wired Label, Wired Link, and Room Linker support more complex room setups. Leaderboard boxes support score displays. Wired chests and contracts support controlled exchanges of items.
 
+### Cinematic Wired
+
+Cinematic boxes take over the camera of a user, as in a film. They are on the catalogue page **Cinematic Wired** (PlusEMU v1.15.0 and Volt v1.11.0 or later).
+
+- Effects: Control User Camera, Stop Camera Control, Move Camera to Location, Camera Follows Object, Zoom Camera, Camera Shake, Camera FX, Darkness & Spotlight, Cinematic Speech and Close Cinematic Speech.
+- Conditions: Camera is Controlled and Camera Is Not Controlled.
+- Trigger: User Skips Camera Control. A user can always click **Skip** to get the camera back.
+
+The same update adds the effects **Play Trax Sound** and **User walks to Furni**.
+
+### User effects, speech and moving furni
+
+PlusEMU v1.22.0 and Volt v1.15.0 add the last Wired 2.0 boxes:
+
+| Box | What it does |
+| --- | --- |
+| Give User Effect | Gives users an avatar effect. |
+| User Has Effect, User Does Not Have Effect | Conditions that check the effect of a user. |
+| Move Furni Towards | Moves furni towards a target. |
+| Set Speech Visibility | Sets who can read what users say. |
+
+### What a box needs
+
 Available boxes depend on the emulator version, catalogue, and client assets. A box needs a matching furniture definition and editor, as well as server support.
 
 Players can buy the Wired boxes that Habbo sells. Boxes that Habbo does not sell are on the staff-only **Wired (staff)** catalogue page. This page needs the `catalog.pages.administrator` permission, and catalogue search does not show its items. Database migrations create the page and move the boxes when you update.
@@ -127,7 +150,7 @@ The time zones that players can choose come from `wired.timezones` in `ui-config
 | `ui-config.json` key | Default | What it does |
 | --- | --- | --- |
 | `wired.timezones` | `""` | The time zones in the Wired settings, separated by commas. Empty offers every time zone the browser knows. |
-| `wired.selfdonation.enabled` | `false` | Shows the self-donation option in the Wired tools. |
+| `wired.selfdonation.enabled` | `false` | Shows the self-donation option in the Wired tools. The player also needs the permission `catalog.self_donation`, which only roles with security level 7 get at first. |
 | `wired.selfdonation.max.amount` | `500` | The highest self-donation amount. |
 | `wired.action.kick.from.room.max.length` | `100` | The longest kick message. |
 | `wired.action.mute.user.max.length` | `100` | The longest mute message. |

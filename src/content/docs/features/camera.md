@@ -42,6 +42,8 @@ Photo checkout requires the same client session and original room. Leaving the r
 
 Photos are 320 by 320 pixels. Small previews and room thumbnails are 110 by 110 pixels. The emulator writes photos under its `Camera.OutputDirectory` and returns URLs under `/camera/`.
 
+Since PlusEMU v1.23.0 and Volt v1.16.0, photos show group badges, group colours and badge displays as the room does. A plugin can draw in photos too: the light of [Lamp glow](/plugins/official/lamp-glow/) is in the photo. See [Data for a photo](/plugins/server/client-messages/#data-for-a-photo) to do this in your own plugin.
+
 Only the room owner, an admin of the room's group, or staff with `room.owner.any` can capture a room thumbnail. Volt's thumbnail URL is:
 
 ```json

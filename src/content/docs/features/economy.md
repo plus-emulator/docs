@@ -45,6 +45,19 @@ The marketplace fee, the price range and how long an offer stays on sale are [ma
 
 Gift purchases, [crafting recipes](/features/crafting/), and recycler rewards depend on their own catalogue and database configuration. For club offers, vouchers, limited stock and the catalogue front page, see [club, vouchers and catalogue offers](/features/catalogue-offers/).
 
+## Vault
+
+Some earnings wait in the vault until the player claims them, as on Habbo (PlusEMU v1.15.0 and Volt v1.11.0 or later). A bubble tells the player about new earnings. The player opens the vault and claims one row or everything.
+
+These earnings go to the vault:
+
+- Habbo Club paydays.
+- Duckets for achievements.
+- Credits for sold marketplace offers. The marketplace has no redeem button of its own.
+- Credits from Wired boxes and reward contracts (PlusEMU v1.19.0 or later). When a payment does not fit in a full Wired chest, the rest goes to the vault of the chest owner.
+
+The table `user_income_rewards` holds what waits. Sold marketplace offers stay in the marketplace table until the player claims them.
+
 ## Furni-Matic
 
 The Furni-Matic is the recycler. Players put furni in its slots and get a Mystery Box. The box holds a random prize: a furni or a speech bubble style.

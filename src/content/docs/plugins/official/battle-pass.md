@@ -23,7 +23,7 @@ The battle pass gives your hotel seasons. A season has a line of tiers and two r
 
 - PlusEMU v1.1.0 or later.
 - Volt v1.2.0 or later.
-- Server part 2.2.0 and client part 2.0.0. See [Install a plugin](/plugins/official/#install-a-plugin).
+- Server part 2.2.0 and client part 2.1.0. See [Install a plugin](/plugins/official/#install-a-plugin).
 
 ## The first season
 

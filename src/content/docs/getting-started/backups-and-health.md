@@ -17,6 +17,8 @@ Every night at 04:00, the backup saves what a download cannot bring back. It kee
 
 The backup leaves out what the installer or `plusemu-update` downloads again: the emulator and client programs and the stock hotel files. Furniture, clothes, or badges that you added to `hotel-files` yourself are not in the backup, so keep your own copy of them.
 
+On Windows, the backup also saves files that another program has open. When Windows cannot do that, the backup lists the files it left out in `missing.txt`, and the health check reports it.
+
 When an update is running, the backup waits for it. When the disk has less than 2 GB free plus the size of the database, the backup is skipped and the reason goes in the backup log. The [update](/getting-started/updates/) backups (newest 3) are separate.
 
 | | Linux | Windows |

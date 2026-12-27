@@ -31,14 +31,14 @@ Start with [Your first plugin](/plugins/client/first-plugin/) or [Your first the
 
 - **SDK**: the package `volt-plugin-sdk`. It has the types, the interface parts, the build settings, the templates and the command `volt-plugin`.
 - **Owner**: the person who runs the hotel and installs plugins and themes.
-- **Stable API**: the `volt` object and the interface parts. A plugin for API 1.3 runs on every Volt with API 1.3 or a newer 1.x.
+- **Stable API**: the `volt` object and the interface parts. A plugin for API 1.10 runs on every Volt with API 1.10 or a newer 1.x.
 - **Open access**: the inside of Volt and the Renderer, through `volt-plugin-sdk/volt` and `volt-plugin-sdk/renderer`. It can change in any Volt update.
 - **Contract**: the names a theme uses: values, images, part names, window names, part ids and named places. See [The contract](/plugins/client/contract/).
 - **Theme value**: a CSS variable that a theme sets in `values` of `theme.json`. The contract has the values of Volt. A plugin declares its own in `plugin.json`.
 
 ## The SDK and its version
 
-The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
+The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So 1.10.30501 is plugin API 1.10 from Volt 3.5.1.
 
 The SDK is on npm as `@atom-retros/volt-plugin-sdk`. A new project installs it under the name `volt-plugin-sdk`, so plugin code imports from `volt-plugin-sdk`. A Volt release publishes a new SDK version when the plugin API or the Volt version changed.
 
@@ -49,7 +49,7 @@ cd packages/plugin-sdk
 npm pack
 ```
 
-This writes `atom-retros-volt-plugin-sdk-1.3.30501.tgz`. `volt-plugin create ... --sdk <file.tgz>` makes a project that uses this file.
+This writes `atom-retros-volt-plugin-sdk-1.10.30501.tgz`. `volt-plugin create ... --sdk <file.tgz>` makes a project that uses this file.
 
 ## The code on these pages
 
