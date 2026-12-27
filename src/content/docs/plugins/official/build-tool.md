@@ -24,7 +24,7 @@ The tool works on floor furni only.
 
 - PlusEMU v1.2.0 or later.
 - Volt v1.4.0 or later.
-- Server part 1.1.0 and client part 1.1.0. See [Install a plugin](/plugins/official/#install-a-plugin).
+- Server part 1.1.0 and client part 1.1.2. See [Install a plugin](/plugins/official/#install-a-plugin).
 
 ## Who may use the tool
 

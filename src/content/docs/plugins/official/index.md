@@ -1,6 +1,6 @@
 ---
 title: "Official plugins"
-description: "The four official plugins for PlusEMU and Volt: battle pass, build tool, command list and fishing. What each one does, what it needs and how to install it."
+description: "The official plugins for PlusEMU and Volt. What each one does, what it needs and how to install it."
 sidebar:
   order: 0
   label: Overview
@@ -13,15 +13,21 @@ The official plugins add ready-made features to your hotel. You do not change th
 | Plugin | What it does | Needs |
 |---|---|---|
 | [Battle pass](/plugins/official/battle-pass/) | A season with a free and a gold reward track. Players earn points by playing and claim rewards per tier. | PlusEMU v1.1.0, Volt v1.2.0 |
+| [Build bar](/plugins/official/build-bar/) | Builders attach Builders Club furni to a bar, place them with a click and swap named build profiles. | PlusEMU v1.19.0, Volt v1.16.0 |
 | [Build tool](/plugins/official/build-tool/) | Builders select furni in a room, then move, copy, raise, turn or pick them up at once, with undo and redo. | PlusEMU v1.2.0, Volt v1.4.0 |
 | [Command list](/plugins/official/command-list/) | Shows the chat commands that a player may use above the chat bar while they type one. | PlusEMU v1.4.0, Volt v1.5.0 |
+| [Delete item](/plugins/official/delete-item/) | Players delete furni from their own inventory, with a confirm step. | PlusEMU v1.19.0, Volt v1.14.0 |
 | [Fishing](/plugins/official/fishing/) | Players fish in deep water: cast, strike at the bite and fight the fish. A fish bucket sells the catch for any currency. | PlusEMU v1.6.0, Volt v1.5.0 |
+| [Friend categories](/plugins/official/friend-categories/) | Players sort their friends into categories, and see when a friend is typing. | PlusEMU v1.19.0, Volt v1.14.0 |
+| [HabboRetros votes](/plugins/official/habboretros-votes/) | Players vote for the hotel on HabboRetros from inside the hotel and get rewards. | PlusEMU v1.10.0, Volt v1.5.0 |
+| [Lamp glow](/plugins/official/lamp-glow/) | Lamps light the room around them, in their own colour and with soft shadows. | PlusEMU v1.19.0, Volt v1.15.0 |
+| [Stress test](/plugins/official/stress-test/) | Fills a room with players and bots without an account, to see how the hotel runs. | PlusEMU v1.7.0 |
 
 The versions are the oldest ones that work. A later version works too.
 
 ## Two parts
 
-Every official plugin has two parts. You need both.
+Almost every official plugin has two parts, and then you need both. The stress test has only a server part.
 
 - **The server part** is one `.dll` file. It runs in the PlusEMU emulator.
 - **The client part** is one folder. It runs in the Volt client.
@@ -34,10 +40,16 @@ All plugins are in one release. Download the zip files from the [latest release]
 
 | Plugin | Server part | Client part |
 |---|---|---|
-| Battle pass | `battlepass-server-2.2.0.zip` | `battlepass-client-2.0.0.zip` |
-| Build tool | `buildtool-server-1.1.0.zip` | `buildtool-client-1.1.0.zip` |
+| Battle pass | `battlepass-server-2.2.0.zip` | `battlepass-client-2.1.0.zip` |
+| Build bar | `buildbar-server-1.0.0.zip` | `buildbar-client-1.0.0.zip` |
+| Build tool | `buildtool-server-1.1.0.zip` | `buildtool-client-1.1.2.zip` |
 | Command list | `commandlist-server-1.0.0.zip` | `commandlist-client-1.0.0.zip` |
+| Delete item | `deleteitem-server-1.0.0.zip` | `deleteitem-client-1.0.0.zip` |
 | Fishing | `fishing-server-1.1.0.zip` | `fishing-client-1.1.0.zip` |
+| Friend categories | `friendcategories-server-1.0.0.zip` | `friendcategories-client-1.0.0.zip` |
+| HabboRetros votes | `habboretros-server-1.1.0.zip` | `habboretros-client-1.1.0.zip` |
+| Lamp glow | `lampglow-server-1.2.0.zip` | `lampglow-client-1.2.0.zip` |
+| Stress test | `stress-server-1.0.0.zip` | none |
 
 `fishing-hotel-files-1.0.0.zip` holds the fishing rod avatar effect. It is optional.
 
@@ -111,7 +123,7 @@ Open `ui-config.json` in the `configuration` folder of the client. Add the name 
 
 When the list has other plugins already, add the name with a comma: `["commandlist", "fishing"]`. When the line is not there, add it as the first line after the `{` at the top of the file.
 
-The names are `battlepass`, `buildtool`, `commandlist` and `fishing`. The folder of the client part must keep that name.
+The names are `battlepass`, `buildbar`, `buildtool`, `commandlist`, `deleteitem`, `fishing`, `friendcategories`, `habboretros` and `lampglow`. The folder of the client part must keep that name.
 
 ### Check that it works
 
