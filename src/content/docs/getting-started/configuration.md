@@ -72,6 +72,17 @@ Restart-Service PlusEMU
 Get-Content C:\Hotel\emulator\service\shawl_for_PlusEMU_rCURRENT.log -Tail 50 -Wait
 ```
 
+### When the emulator crashes
+
+Since PlusEMU v1.23.0, the emulator is two processes. A small host keeps the connections open, and the game runs in a second process.
+
+- When the game process crashes, the host starts it again. Players stay connected and return to their room without a new login.
+- After a second crash within 10 minutes, players return to the hotel view instead.
+- A room that hangs is closed for 10 minutes, so it cannot stop the hotel again.
+- Rooms are saved about every 30 seconds and players about every 3 minutes, so a crash loses little.
+
+On Linux, the service must also stay on when the system stops the game process because memory ran out. Installer 2.29.0 or later does this for new hotels. On an existing hotel, run `sudo plusemu-update` once. Windows needs nothing.
+
 ## Client connection and furniture data
 
 Volt reads `renderer-config.json` and `ui-config.json` from its configuration directory. The installer sets `socket.url` in `renderer-config.json` to your public WebSocket address. On a [local install](/getting-started/local-install/), that address is `ws://localhost/ws`, and every other address is `http://localhost`. For a manual installation, use the `Nitro` address, for example `ws://127.0.0.1:2096`. In production, put a TLS proxy in front of it and use `wss://`.
@@ -100,6 +111,21 @@ PlusEMU builds `FurnitureData.json` from the `furniture` rows that have furnidat
 | --- | --- |
 | `GET /api/gamedata/furnidata` | `FurnitureData.json`. It uses an `ETag`. A `?v=` that matches the current version is cached for good. |
 | `GET /api/gamedata/furnidata/version` | `{"version": "..."}`, the SHA-1 of the current file. |
+
+### Online count
+
+`GET /api/online-count` gives the number of players online, for vote sites and server lists: `{"online":12}`. It never says who is online. This needs PlusEMU v1.21.0 or later.
+
+Atom CMS already has this address. For another website, send only this address to the emulator. With nginx:
+
+```nginx
+location = /api/online-count {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header X-Real-IP $remote_addr;
+}
+```
+
+Keep the `X-Real-IP` line. Each visitor may ask 30 times a minute, and the emulator counts the players at most once in 10 seconds. For Apache and IIS, see [the HabboRetros guide](https://github.com/plus-emulator/official-plugins/blob/main/habboretros/README.md#make-the-link-work-without-atom-cms).
 
 ### Web server address and proxy
 

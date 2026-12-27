@@ -9,7 +9,7 @@ To see what changed in each release, read the [changelog](/changelog/).
 
 On a hotel set up with the installer, use the `plusemu-update` command on Linux and on Windows. For a manual installation, [update by hand](#update-by-hand).
 
-Running the normal installer command again does not update the emulator or the client. It does install a newer hotel files pack when one exists, fetches Atom CMS again, and rewrites the web server configuration.
+Running the normal installer command again does not update the emulator or the client. It does install a newer hotel files pack when one exists, and rewrites the web server configuration. Atom CMS stays at its version.
 
 ## Update with plusemu-update
 
@@ -31,13 +31,17 @@ The command:
 
 1. Shows the installed and newest versions of PlusEMU, Volt, and the hotel files, then asks before it changes anything.
 2. Downloads and checks the new releases and the hotel files pack.
-3. Backs up the database, the emulator, the client, and the hotel files to `/var/backups/plusemu/` on Linux or `C:\ProgramData\PlusEMU\backups\` on Windows. It keeps the 3 newest backups.
+3. Backs up the database, the emulator, the client, and the hotel files to `/var/backups/plusemu/` on Linux or `C:\ProgramData\PlusEMU\backups\` on Windows. It keeps the 3 newest backups. When the update changes the database, the website and Plus Manager stop too, so nothing written during the update is lost. An update of only the client backs up only the client, and players stay in the hotel.
 4. Installs the new versions and applies the database migrations.
-5. Installs the newest hotel files pack when it changed: furniture, clothing, effects, badges, texts, icons, and sounds (about 550 MB). Stock files are replaced. Files you added stay. The emulator's `Config/figuredata.xml` is replaced by the release copy that matches the pack.
+5. Installs the newest hotel files pack when it changed: furniture, clothing, effects, badges, texts, icons, and sounds (about 720 MB). Stock files are replaced. Files you added stay. The emulator's `Config/figuredata.xml` is replaced by the release copy that matches the pack.
 6. Keeps your `Config/` and `configuration/` files and files you added. It adds new settings and keeps the values you changed.
-7. Restores the backup automatically if a step fails.
+7. Puts back what it changed if a step fails before the new emulator runs. After that, the new version stays, because players can have played.
 
-When the emulator is updated, players are disconnected for about a minute. Players get the new client when they reload the hotel page. The command does not update Atom CMS.
+When the emulator is updated, players are disconnected for about a minute. Players get the new client when they reload the hotel page.
+
+If the update was killed, for example because the server restarted, run `plusemu-update` again. It puts the old files back, keeps the new version, or tells you which command to run.
+
+The command does not update Atom CMS by itself, because many owners change its files. It says when a new release is out.
 
 | Linux | Windows | What it does |
 | --- | --- | --- |
@@ -45,15 +49,45 @@ When the emulator is updated, players are disconnected for about a minute. Playe
 | `--yes` | `-Yes` | Skips the "Update now?" question. |
 | `--assets` | `-Assets` | Updates the hotel files only, without stopping the emulator. See below. |
 | `--rollback` | `-Rollback` | Restores the newest backup. |
+| `--update-cms` | `-UpdateCms` | Updates [Atom CMS](#update-atom-cms) too. |
+| `--update-manager` | `-UpdateManager` | Updates Plus Manager only. The hotel keeps running. |
+| `--website-theme <theme>` | `-WebsiteTheme <theme>` | Changes the [website theme](#change-the-website-theme) to `atom`, `dusk` or `official`. Updates nothing else. |
 | `--install-camera` | `-InstallCamera` | Sets up the [camera](/features/camera/) on a hotel that already runs the newest PlusEMU. |
 | `--with-air` | `-WithAir` | Sets up the [AIR client](/getting-started/air-client/#set-up-with-the-installer). Later updates keep it on and install the matching patched client. |
 | `--language <code>` | `-Language <code>` | Sets the [hotel language](/getting-started/hotel-language/), for example `de`. Later updates keep it and install the newest language pack. |
 
 `--with-assets` from older guides is still accepted and does nothing. The hotel files are part of every update.
 
-`--rollback` also restores the database. Game progress since that backup is lost. Before it restores, the command backs up the current state, so you can run `--rollback` again to undo it.
+`--rollback` also restores the database. Game progress since that backup is lost. When the newest backup holds only the client, only the client goes back. Before it restores, the command backs up the current state, so you can run `--rollback` again to undo it.
 
 The update log is `/var/log/plusemu-update.log` on Linux or `C:\ProgramData\PlusEMU\update.log` on Windows. Remove passwords before you share it.
+
+### Update Atom CMS
+
+Look first at what changes, then update:
+
+```bash
+sudo plusemu-update --check
+sudo plusemu-update --update-cms
+```
+
+On Windows: `plusemu-update -Check`, then `plusemu-update -UpdateCms`.
+
+The new website is built while the old one keeps running. Your `.env`, uploads and generated logos stay. **Your changes to Atom CMS's own files are replaced**, for example an edited theme file. The backup keeps them.
+
+### Change the website theme
+
+```bash
+sudo plusemu-update --website-theme official
+```
+
+On Windows: `plusemu-update -WebsiteTheme official`.
+
+The themes are `atom`, `dusk` and `official`. The `official` theme looks like Habbo. It works for the PHP and the Rust website, players stay in the hotel, and later updates keep the theme. A PHP website needs Atom CMS 1.9.1 or later. On a Rust website, pages that you built yourself are replaced.
+
+### File rights on Windows
+
+Since installer 2.27.1, only administrators, the services of the hotel and Plus Manager can change files in `C:\Hotel` and `C:\PHP`. Other Windows accounts can read them, except the files with passwords. The next `plusemu-update` sets this on an existing hotel once, which can take a few minutes.
 
 ### Add missing hotel files only
 

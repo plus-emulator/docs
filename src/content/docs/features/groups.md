@@ -35,6 +35,12 @@ A badge can have at most 5 parts. PlusEMU loads the parts when it starts. Restar
 
 A group with `group.delete.member.limit` members or more cannot be deleted by its owner. The default is 500. Staff with `group.delete_limit_override` can still delete it.
 
+## Invitations
+
+In a private group, only the owner can invite players. The owner can turn on "Allow admins to invite users when the group is private" in the group settings. This needs PlusEMU v1.17.0 and Volt v1.12.0 or later. The setting is `groups.allow_private_invitations`, and it is off for every group at first.
+
+Three Wired boxes work with groups: **Group membership changed** (trigger), **Invite to group** (effect) and **Remove from group** (effect). Boxes from before PlusEMU v1.17.0 are changed to these by the update and stay where they are.
+
 ## Group forums
 
 A group gets a forum when someone buys its first forum terminal for it. The terminal is on the catalogue page with the link `guild_forum`. After that, the group settings can turn the forum on and off.

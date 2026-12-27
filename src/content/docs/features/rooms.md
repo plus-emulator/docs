@@ -158,6 +158,17 @@ The `id` column does not count up by itself. Use a free number, such as the resu
 
 Then run `:update navigator`. It needs `command.update` and `command.update_navigator`.
 
+## Block a player
+
+Players can block another player from the profile of that player (PlusEMU v1.19.0 and Volt v1.14.0 or later). A block:
+
+- ends the friendship, and stops friend requests, group invitations and trades between the two players.
+- stops gifts from the blocked player.
+- keeps the blocked player out of the rooms of the player who blocked them. A blocked player who is already in the room stays.
+- shows the blocked player as a grey "Blocked user", without their chat, also in photos.
+
+The blocks are in the table `user_blocks`: `user_id` blocked `blocked_id`.
+
 ## Community features
 
 Friends and messenger support conversations outside the current room. [Groups and forums](/features/groups/) support shared communities. Room polls and word quizzes provide activities inside rooms.

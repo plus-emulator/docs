@@ -114,6 +114,40 @@ UPDATE server_settings SET `value` = '0' WHERE `key` = 'room.item.gifts.enabled'
 
 Volt reads `catalog.purchase.gift_wrapping.default_box_index` (default `0`) for the box that is selected first.
 
+The default gift boxes are free. Every other box costs 1 credit on top of the offer (PlusEMU v1.15.1 or later).
+
+A gift from a player whose role has `is_staff = 1` in the table `roles` shows as a gift from staff (PlusEMU v1.18.0 or later). When the sender turns off "Show my name and face on the gift tag", the receiver does not see who sent it.
+
+## Targeted offers
+
+A targeted offer is one special offer that opens in its own window after login. The player can make it small, and it then waits as a bubble beside the purse. This needs PlusEMU v1.19.0 and Volt v1.14.0 or later.
+
+You fill the table `targeted_offers`:
+
+| Column | Default | What it does |
+| --- | --- | --- |
+| `identifier` | `''` | A name for the offer. |
+| `catalog_offer_id` | | The `catalog_offers.id` of what the player gets. |
+| `title`, `description` | | The texts of the window: plain text or a localization key. |
+| `image_url`, `icon_url` | `''` | The picture of the window and of the bubble, under the client's `image.library.url`. |
+| `price_credits` | `0` | Credits for one offer. This replaces the catalogue price. |
+| `price_points` | `0` | Activity points for one offer. |
+| `points_type` | `0` | The type of `price_points`: `0` for Duckets, `5` for diamonds. |
+| `purchase_limit` | `1` | How many times each player can buy the offer. |
+| `expires_at` | `NULL` | The end, in UTC. `NULL` means no end. |
+| `enabled` | `1` | `0` hides the offer. |
+
+```sql
+INSERT INTO targeted_offers (identifier, catalog_offer_id, title, description, price_credits, purchase_limit, expires_at)
+VALUES ('new_year', 12345, 'New year offer', 'Three for each player.', 10, 3, '2027-01-07 23:59:59');
+```
+
+A change counts from the next login. No restart is needed.
+
+- A player sees one offer at a time: the one with the lowest `id` that is open, not bought up, and that they could also buy in the catalogue.
+- An offer without a price is not sold.
+- Pets, habbicons, trophies, group furni and badge displays cannot be sold this way. The emulator log then has a warning with the id of the offer.
+
 ## Turn the catalogue off
 
 `catalog.enabled` in `server_settings` must be `1`. Any other value stops all purchases.
