@@ -45,6 +45,18 @@ What happens during the reload:
 
 `sdk` in `plugin.json` is the SDK version that the plugin was built for. The emulator always brings its own SDK, so a plugin built for an older SDK runs on a newer emulator. A plugin that needs a newer SDK than the emulator has is `Rejected`, and the owner must update the emulator first.
 
+| SDK | What is new |
+|---|---|
+| `1.8` | `IPlayerActions.DeleteFurniAsync` deletes furni from the inventory of a player, all or none. In the fake hotel, `FakePlayer.AddInventoryFurni` puts furni with an id in the inventory and `FakePlayer.IsTrading` makes the player trade. A plugin that uses them needs `"sdk": "1.8"`. |
+| `1.7` | `IPlayer.IsFriendAsync` checks a friendship, and `IPlayer.ShowFriendCategoriesAsync` shows the friend list of a player in categories. The fake hotel has `FakePlayer.Befriend`, `Friends` and `ShownFriendCategories`. A plugin that uses them needs `"sdk": "1.7"`. See [Friends](/plugins/server/friends/). |
+| `1.6` | `WiredEventKinds.SkipsCamera` (`skips_camera`) names the event of a player who skips the camera control of Wired. A plugin that uses it needs `"sdk": "1.6"`. |
+| `1.5` | `WiredEventKinds.UiInput` (`ui_input`) and `WiredEventKinds.UiClosed` (`ui_closed`) name the Wired UI events: a player used a Wired UI window, or closed it. A plugin that uses them needs `"sdk": "1.5"`. |
+| `1.4` | `IRooms` adds, removes and orders temporary avatars: `AddTemporaryAvatarsAsync`, `RemoveTemporaryAvatarsAsync` and `OrderTemporaryAvatarsAsync`. `FakeRoom.TemporaryAvatars` shows them in the fake hotel. A plugin that uses them needs `"sdk": "1.4"`. |
+| `1.3` | `IPlayerActions.ShowEffectAsync` shows an effect on the avatar in its room, and `FakePlayer.ShownEffect` shows it in the fake hotel. `GiveCurrencyAsync` and `TakeCurrencyAsync` take every currency of the hotel, such as a seasonal currency. A plugin that uses them needs `"sdk": "1.3"`. |
+| `1.2` | `IPlayer.CommandsAsync()` lists the chat commands that a player may use, and the fake hotel has `AddHotelCommand`. A plugin that uses them needs `"sdk": "1.2"`. |
+| `1.1` | `FurniToMove` has `State` and `Height`, so `MoveAsync` can set the state and the height of a furni. A plugin that uses them needs `"sdk": "1.1"`. |
+| `1.0` | The first SDK. |
+
 ## Test the update
 
 Write a test with the fake hotel that adds rows with `hotel.Storage` as the old version left them, and then checks that the new version reads them.

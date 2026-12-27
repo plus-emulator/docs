@@ -63,14 +63,17 @@ Each step of a test returns after the plugin has handled it, so the next line ca
 | `player.Whispers`, `player.Alerts`, `player.Bubbles` | What the player got to read. A whisper needs a room: the fake drops one to a player in no room, as the emulator does. |
 | `player.Messages` | What reached the client part, after the trip through JSON. |
 | `player.Wallet`, `player.Badges`, `player.Furni` | What the player has. A test can fill them first. |
+| `player.AddInventoryFurni(definition, amount)`, `player.InventoryFurni`, `player.IsTrading` | Furni with an id in the inventory, which `DeleteFurniAsync` can delete, and whether the player trades. |
 | `player.Effects`, `player.Sanctions`, `player.Look`, `player.Motto` | What the plugin changed. |
+| `player.Friends`, `player.ShownFriendCategories` | The friends of the player, which `player.Befriend(other)` sets on both sides, and the friend categories that a plugin showed. See [Friends](/plugins/server/friends/). |
+| `player.ShownEffect` | The effect that the avatar shows in its room. 0 is none. It goes back to 0 when the player leaves the room. |
 | The result of `SayAsync` | `Shown`, `Stopped` or `Command`, the text the room saw, and the reason of a hook. |
 | The `HookResult` of the other hook steps | `Allowed`, and the reason when a hook stopped the action. |
 | `hotel.Storage` | The plugin's tables. |
 | `hotel.Log` | The lines of the plugin log. |
 | `hotel.Failures` | Plugin code that threw. |
 | `hotel.Services` | The plugin's container, to take a handler or a service. |
-| `hotel.Rooms` | The fake rooms and furniture definitions. A test fills them, and reads `Fired` and `Sent`. See [The rooms API](/plugins/server/rooms/). |
+| `hotel.Rooms` | The fake rooms and furniture definitions. A test fills them, and reads `Fired`, `Sent` and the `TemporaryAvatars` of each room. See [The rooms API](/plugins/server/rooms/). |
 | `hotel.Balls`, `hotel.FurnitureRows` | The numbers of the balls and the furniture rows that the emulator would accept. See [Furniture from plugins](/plugins/server/furniture/). |
 | `hotel.NewActions()` | A `RoomActions` for a Wired effect that the test runs itself. |
 
@@ -85,6 +88,8 @@ Each step of a test returns after the plugin has handled it, so the next line ca
 - `options.StartsAt`: the time that `TimeProvider` gives the plugin at the start. The default is 7 December 2026, 12:00 UTC.
 
 A player gets keys with `player.Grant(key)` and numbers with `player.SetNumber(key, number)`.
+
+The fake hotel has no chat commands of its own. `hotel.AddHotelCommand(name, usage, description, permission)` adds one, so `player.CommandsAsync()` lists it together with the commands of the plugin. An empty permission key lets every player use it. Saying it in chat does not run it.
 
 ## The same rules as the emulator
 

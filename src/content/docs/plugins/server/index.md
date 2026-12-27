@@ -25,6 +25,7 @@ These pages show you how to write, test and load a plugin. Start with [Your firs
 - Run jobs on a schedule.
 - Answer RCON commands, so a website can talk to it.
 - Send messages to its client part in Volt, and get messages back.
+- Check friendships, and show the friend list of a player in categories.
 
 ## Pages
 
@@ -44,11 +45,12 @@ These pages show you how to write, test and load a plugin. Start with [Your firs
 14. [Scheduled jobs](/plugins/server/scheduled-jobs/): work that runs again and again.
 15. [RCON commands](/plugins/server/rcon-commands/): commands for a website.
 16. [Messages to the client part](/plugins/server/client-messages/): talk to the part of the plugin in Volt.
-17. [Testing with the fake hotel](/plugins/server/testing/): unit tests without a server.
-18. [When a plugin fails](/plugins/server/failures/): what the owner sees.
-19. [Limits](/plugins/server/limits/): time limits, sizes and what a hook may not do.
-20. [Updating a plugin](/plugins/server/updating/): a new version without lost data.
-21. [Build checks](/plugins/server/build-checks/): the warnings and errors of the SDK while it builds.
+17. [Friends](/plugins/server/friends/): check friendships and show friend categories.
+18. [Testing with the fake hotel](/plugins/server/testing/): unit tests without a server.
+19. [When a plugin fails](/plugins/server/failures/): what the owner sees.
+20. [Limits](/plugins/server/limits/): time limits, sizes and what a hook may not do.
+21. [Updating a plugin](/plugins/server/updating/): a new version without lost data.
+22. [Build checks](/plugins/server/build-checks/): the warnings and errors of the SDK while it builds.
 
 ## Words used on these pages
 

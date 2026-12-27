@@ -5,7 +5,7 @@ sidebar:
   order: 17
 ---
 
-A plugin can have a client part: code that runs in Volt, the web client, and shows a window or a panel. The plugin and its client part talk with named messages. This page covers the plugin side. [Messages in Volt](/plugins/client/messages/) covers the client part, and the [message contract](/plugins/server/client-messages/) has every detail of the packets.
+A plugin can have a client part: code that runs in Volt, the web client, and shows a window or a panel. The plugin and its client part talk with named messages. This page covers the plugin side. [Messages in Volt](/plugins/client/messages/) covers the client part, and the [message contract](https://github.com/plus-emulator/PlusEMU/blob/master/docs/plugins/client-messages.md) has every detail of the packets.
 
 ## Message records
 
@@ -100,6 +100,20 @@ public async Task TheInfoStandShowsThePointsOfAnotherPlayer()
 
 The handler reads storage, so it also works for a player who is offline. Keep the answer small: the client part may ask each time the info stand opens.
 
+## Data for a photo
+
+The camera takes photos on the server, without the client part of a player. So what your client part draws in a room is missing in photos. To draw it there too, name one of your requests in `plugin.json`:
+
+```json
+"photo": "guide.drawing"
+```
+
+- For each photo the emulator asks this request for the player who takes the photo, with the body `{}`. `MessageContext.Player` is that player. The client part of the player does not have to be ready.
+- The answer goes to the file `src/photo.ts` of the client part, which draws it. See [Draw in photos](/plugins/client/messages/#draw-in-photos) in the docs of Volt.
+- The photo waits 0.5 seconds. Without an answer in that time, the photo goes on without the drawing.
+- An answer with a web address in one of its texts is not drawn.
+- The name must start with the plugin id and a dot, or the emulator refuses the plugin. An emulator without this feature ignores the field.
+
 ## The messages number
 
 Set `messages` in `plugin.json` when the plugin has a client part, for example `"messages": 1`. Volt starts the client part only when its number is the same. Raise the number when you change a message so that an older client part cannot read it.
@@ -114,7 +128,7 @@ Each build writes `messages.json` next to `plugin.json`. It lists every message 
 - A plugin without messages and without a `messages` number gets no file.
 - Set `<PlusPluginMessages>false</PlusPluginMessages>` in the project file to skip the file.
 
-The format is in [the message contract](/plugins/server/client-messages/#messagesjson).
+The format is in [the message contract](https://github.com/plus-emulator/PlusEMU/blob/master/docs/plugins/client-messages.md#messagesjson).
 
 ## Rules
 

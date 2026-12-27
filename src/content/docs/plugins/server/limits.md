@@ -24,6 +24,7 @@ The emulator limits what a plugin may use, so one plugin cannot slow down the ho
 | One RCON command | 5 seconds |
 | `StartAsync` | 30 seconds |
 | Shortest time between two runs of a job | 250 ms |
+| The answer for a photo | 0.5 seconds |
 
 A question about what a player does in a room counts for the room and for the player. A purchase and a room entry count for the player alone. A Wired box counts for the room. All of them count for the plugin process too.
 
@@ -54,6 +55,7 @@ The plugin makes its hook classes when it starts, so the first answer is short. 
 | A whisper, an alert of `IPlayer` | 512 characters, 4,096 characters. A longer text is refused with `CallError.Invalid`. |
 | The reason of a hook that stops an action | 512 characters. A longer reason is cut. |
 | Furni in one batch of the rooms API | 1 to 100 |
+| Temporary avatars in one batch, in one room, in the hotel | 1 to 100, 2,000, 4,000 (a horse counts as one) |
 | A room snapshot | 1 MB, about 10,000 furni |
 | A room name | 3 to 25 characters |
 | RCON parameters | 8, with no colon and no line break |
