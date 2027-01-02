@@ -13,6 +13,8 @@ Room settings include the name, description, category, tags, visitor limit, and 
 
 Owners can also choose who can mute, kick, or ban visitors. These room settings are separate from hotel-wide staff roles.
 
+When a room is full, players can wait or watch. Owners can also protect a room against raids. See [room queue and raid protection](/features/room-queue-and-raids/).
+
 Groups have their own membership and room rights. Giving someone rights in one room does not give them a hotel staff role.
 
 ### Door tile, idle and pet settings

@@ -41,6 +41,8 @@ In a private group, only the owner can invite players. The owner can turn on "Al
 
 Three Wired boxes work with groups: **Group membership changed** (trigger), **Invite to group** (effect) and **Remove from group** (effect). Boxes from before PlusEMU v1.17.0 are changed to these by the update and stay where they are.
 
+To let managers block players, see [group blocking](/features/small-extras/#group-blocking).
+
 ## Group forums
 
 A group gets a forum when someone buys its first forum terminal for it. The terminal is on the catalogue page with the link `guild_forum`. After that, the group settings can turn the forum on and off.

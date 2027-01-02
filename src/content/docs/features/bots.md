@@ -75,4 +75,6 @@ The lines a bot says by itself are in `bots_speech` (`bot_id`, `text`). Room own
 
 Staff with `bot.edit_any_override` can change other players' bots.
 
+Frank, the guide in the first room of a new player, is not one of these bots. See [new players](/features/new-players/#change-the-guide).
+
 Pets do not count against the bot limit. For pets, see [pets](/features/pets/).

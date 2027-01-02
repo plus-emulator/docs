@@ -93,7 +93,7 @@ Before the first start time, the slot is empty.
 
 ## Landing data in the database
 
-Volt does not show this data. PlusEMU sends it to clients that ask for it.
+Volt v2 shows this data. Volt v1 does not. PlusEMU sends it to clients that ask for it.
 
 ### Promotions
 
@@ -108,7 +108,7 @@ The `server_landing` table holds the promotion articles:
 | `button_link` | | The button link, at most 90 characters. |
 | `image_link` | `''` | The image, at most 120 characters. |
 
-Rows with a higher `id` come first. Reload with `:update promotions`. It needs `command.update` and `command.update_promotions`.
+In Volt v2, a button can also [give a badge](/features/small-extras/#badge-link). Rows with a higher `id` come first. Reload with `:update promotions`. It needs `command.update` and `command.update_promotions`.
 
 ### Bonus rare
 
@@ -123,4 +123,4 @@ PlusEMU does not count purchases for the bonus rare. The widget always shows the
 
 ### Community goal
 
-The community goal shows the number of players online against a fixed goal of 1000. It has no settings.
+Volt v2 can show community goals, votes, competitions and daily quests. See [hotel events](/features/hotel-events/).

@@ -55,6 +55,8 @@ Keys are case-sensitive. A prefix wildcard includes the dot, so `command.*` matc
 
 Wildcards expand against the server's permission registry. A database row with an unknown key does not create a new working permission.
 
+To let players give tours and review bully reports, grant `helper.tool` and `helper.chat_reviews`. See [helpers and guardians](/features/helpers/#choose-who-may-help).
+
 ## Expiry, limits, and client details
 
 Role assignments and individual overrides can have an expiry time. Expired assignments stop contributing access. PlusEMU refreshes affected online users automatically.

@@ -51,6 +51,8 @@ The words that players type for pet commands are in `bots_pet_commands`. `id` is
 
 The owner can let other users breed with their pet. The choice is saved in `bots_petdata.allow_breeding` (migration 155). It is off by default.
 
+For breeding nests, and for the harvest of monster plants, see [small extras](/features/small-extras/#breeding-nests).
+
 ## Horses
 
 - Only a saddled horse can be ridden. The rider gets the riding effect of the saddle.

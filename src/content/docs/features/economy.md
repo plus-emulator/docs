@@ -31,6 +31,8 @@ A staff account with `command.update` and `command.update_catalog` can reload ca
 
 The reload also rebuilds generated furniture data. Furniture artwork still needs matching client assets. Adding a database offer alone does not create an image or animation.
 
+You can also [rent out furni and sell limited furni with a raffle](/features/renting-and-limited-sales/).
+
 ## Trading and marketplace
 
 Trading exchanges eligible inventory items between players. Room trading settings and player restrictions can prevent a trade. Furniture definitions decide whether an item can be traded.
