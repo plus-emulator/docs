@@ -110,6 +110,8 @@ Volt hides the Quests item in the toolbar menu by default. To show it, set this 
 
 The link events `quests/toggle` and `questengine/quests` open the quests window.
 
+For a quest calendar and daily quests, see [hotel events](/features/hotel-events/#quest-calendar). For statues that challenge a player to reach an achievement, see [resolutions](/features/treasure-hunts-and-resolutions/#resolutions).
+
 ## Reload commands
 
 | Command | Reloads | Permission besides `command.update` |
